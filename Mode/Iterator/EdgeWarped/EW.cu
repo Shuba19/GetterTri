@@ -179,7 +179,7 @@ __global__ void edge_search_tri(int num_v, int64_t num_e, const int *__restrict_
                 O_bin_search = (short_len)*__log2f(long_len);
                 O_merge_path = __log10f(N) + (N);
                 merge_path = O_merge_path < O_bin_search;
-                int num_rep = merge_path ? O_bin_search : O_merge_path;
+                int num_rep = merge_path ?  O_merge_path: O_bin_search;
                 float warp_rep = num_rep / COOP_SIZE;
                 tot_operations = num_rep;
             }
